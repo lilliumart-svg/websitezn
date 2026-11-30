@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ЧЕРНОВИК: домен заменить при запуске; до запуска сайт закрыт от индексации (noindex) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/index.html</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/catalog.html?cat=phones</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/catalog.html?cat=routers</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/compare.html</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/wishlist.html</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/cart.html</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/checkout.html</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/account.html</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/where-to-buy.html</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/promos.html</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/support.html</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/about.html</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/news.html</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/b2b.html</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/info.html?p=delivery</loc></url>
+<url><loc>https://lilliumart-svg.github.io/websitezn/version-3/info.html?p=warranty</loc></url>
+</urlset>
