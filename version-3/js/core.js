@@ -2,7 +2,7 @@
    чтобы позже заменить хранилище реальным backend без переписывания интерфейса. */
 (function () {
   var ZN = window.ZN = { act: {}, forms: {}, on: {}, pages: {}, D: {} };
-  var LS = 'zn3:';
+  var LS = 'zn3:', SEED_V = '3.3';
   var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
   ZN.clone = clone;
   ZN.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -12,6 +12,8 @@
   var mem = {};
   function lsGet(k) { try { var v = localStorage.getItem(LS + k); return v == null ? undefined : JSON.parse(v); } catch (e) { return mem[k]; } }
   function lsSet(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) { mem[k] = v; if (ZN.toast) ZN.toast('Хранилище браузера переполнено или недоступно', 'err'); } }
+  /* версия начальных данных: при обновлении сайта сбрасываем сохранённые копии контента (заказы, избранное, остатки не трогаем) */
+  try { if (localStorage.getItem(LS + 'seedv') !== JSON.stringify(SEED_V)) { ['banners', 'promos', 'partners', 'news', 'cats', 'products', 'faq', 'settings'].forEach(function (k) { localStorage.removeItem(LS + 'c.' + k); }); localStorage.setItem(LS + 'seedv', JSON.stringify(SEED_V)); } } catch (e) { }
   var db = ZN.db = {
     get: function (k, def) { var v = lsGet(k); return v === undefined ? def : v; },
     set: function (k, v) { lsSet(k, v); document.dispatchEvent(new CustomEvent('zn:data', { detail: k })); },
@@ -27,10 +29,11 @@
   ZN.cats = function () { return db.coll('cats'); };
 
   /* ---------- i18n: t('Русский текст') -> казахский при lang=kz ---------- */
-  ZN.lang = function () { return db.get('lang', 'ru'); };
+  ZN.LANGS = [['ru', 'RU', 'Русский'], ['kz', 'KZ', 'Қазақша'], ['en', 'EN', 'English'], ['cn', 'CN', '中文简体']];
+  ZN.lang = function () { var l = db.get('lang', 'ru'); return ['ru', 'kz', 'en', 'cn'].indexOf(l) > -1 ? l : 'ru'; };
   ZN.setLang = function (l) { db.set('lang', l); location.reload(); };
-  ZN.t = function (ru) { if (ZN.lang() !== 'kz') return ru; var k = ZN.KZ[ru]; return k == null ? ru : k; };
-  ZN.L = function (pair) { if (!pair) return ''; if (typeof pair === 'string') return pair; return (ZN.lang() === 'kz' && pair[1]) ? pair[1] : pair[0]; };
+  ZN.t = function (ru) { var l = ZN.lang(); if (l === 'ru') return ru; var d = l === 'kz' ? ZN.KZ : l === 'en' ? ZN.EN : ZN.CN, k = d && d[ru]; return k == null ? ru : k; };
+  ZN.L = function (pair) { if (!pair) return ''; if (typeof pair === 'string') return pair; var i = { ru: 0, kz: 1, en: 2, cn: 3 }[ZN.lang()]; return pair[i] || (i > 1 ? ZN.t(pair[0]) : pair[0]); };
   ZN.Lc = function (obj, f) { /* поле контента с ru/kz версиями: obj.kz[f] */ if (ZN.lang() === 'kz' && obj.kz && obj.kz[f]) return obj.kz[f]; return obj[f]; };
 
   /* ---------- форматирование ---------- */

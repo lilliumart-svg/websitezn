@@ -51,10 +51,23 @@
   /* ---------- О компании ---------- */
   P.about = function (app) {
     ZN.meta(t('О компании'), '');
-    var sec = function (id, title, def) { var c = ZN.content(id); return '<section id="' + id.replace('about_', '') + '" class="about-sec"><h2 style="margin-bottom:12px">' + t(title) + '</h2><p class="lead">' + txt(c || t(def)) + '</p></section>'; };
-    var topics = ['Смартфоны', 'Устройства связи', 'Корпоративные решения', 'Инновации', 'Партнёрские проекты', 'Социальная ответственность', 'Спонсорство и мероприятия'];
-    app.innerHTML = wrap(t('О компании'), t('О ZTE | nubia Казахстан'), sec('about_zte', 'О ZTE', 'ZTE — международная технологическая компания, направления: устройства связи и смартфоны. Подробные данные о компании публикуются после согласования с ZTE Kazakhstan.') + sec('about_nubia', 'О nubia', 'nubia — бренд смартфонов ZTE, включающий серии Neo, Focus и V. Материалы о бренде готовятся.') + sec('about_kz', 'ZTE в Казахстане', 'Официальное представительство ZTE Kazakhstan. Информация о деятельности в Казахстане готовится.') +
-      '<section class="about-sec" style="margin-bottom:72px"><h2 style="margin-bottom:16px">' + t('Направления') + '</h2><div class="grid">' + topics.map(function (x) { return '<div class="part"><h3 style="font-size:18px">' + t(x) + '</h3><p class="muted sm">' + t('Материал готовится. Мы не публикуем непроверенные данные о компании.') + '</p></div>'; }).join('') + '</div></section>');
+    var D = 'Материал готовится. Здесь будет текст на основе корпоративной презентации, предоставленной ZTE Kazakhstan. Мы не публикуем неподтверждённые факты.';
+    var SEC = [
+      ['zte', 'О ZTE', 'about_zte', 'ZTE — мировой поставщик комплексных решений в области информационных и коммуникационных технологий. Компания работает с операторами связи, государственными и корпоративными клиентами и потребителями более чем в 100 странах и регионах. В сфере мобильных устройств ZTE работает с 1998 года; портфель включает бренды ZTE — доступные продукты и решения и nubia — технологичный бренд для молодёжного стиля жизни.', 'globe'],
+      ['nubia', 'О nubia', 'about_nubia', 'nubia — персонализированный лайфстайл-бренд смартфонов для молодого поколения и суббренд ZTE. Философия бренда — «Be yourself»: смелость самовыражаться, исследовать и создавать. Серия Neo делает профессиональный мобильный гейминг доступным каждому, серии Z, Flip, Focus и Music — стильные технологии, серии A и V — современные технологии для всех. Устройства nubia представлены молодым покупателям более чем в 30 странах.', 'phone'],
+      ['kz', 'ZTE Kazakhstan', 'about_kz', 'Официальное представительство ZTE Kazakhstan. Информация о компании в Казахстане готовится.', 'building'],
+      ['tech', 'Технологии', 'about_tech', 'В основе nubia AI — игровой ИИ, защита от мошенничества, персонализация, генеративный и продуктивный ИИ. Серия Neo объединяет игровые функции, ИИ и яркий дизайн под девизом «Born to Win». Доступность функций зависит от конкретной модели; подтверждённые характеристики — на страницах товаров.', 'chip'],
+      ['activity', 'Наша деятельность в Казахстане', 'about_activity', D, 'map'],
+      ['projects', 'Партнёрские проекты, мероприятия и новости', 'about_projects', D, 'news']
+    ];
+    var icoM = { globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>', building: '<path d="M4 21V5l8-3 8 3v16M9 9h2M13 9h2M9 13h2M13 13h2M10 21v-4h4v4"/>', chip: '<rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>', map: '<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>', news: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2V5zM17 8h3v9a2 2 0 0 1-2 2M7 9h7M7 13h7"/>' };
+    var nav = '<nav class="ab-nav" aria-label="' + t('Навигация по странице') + '">' + SEC.map(function (x) { return '<a href="#' + x[0] + '">' + t(x[1]) + '</a>'; }).join('') + '</nav>';
+    var secs = SEC.map(function (x, i) {
+      var c = ZN.content(x[2]);
+      var extra = x[0] === 'projects' ? '<div class="ab-links"><a class="btn btn-o sm" href="news.html">' + t('Все новости') + '</a><a class="btn btn-o sm" href="where-to-buy.html">' + t('Партнёры и где купить') + '</a><a class="btn btn-o sm" href="b2b.html">' + t('Сотрудничество') + '</a></div>' : x[0] === 'tech' ? '<div class="ab-links"><a class="btn btn-o sm" href="index.html#tech">' + t('Технологии ZTE и nubia') + '</a></div>' : '';
+      return '<section id="' + x[0] + '" class="ab-sec' + (i % 2 ? ' alt' : '') + '"><div class="wrap ab-in"><div class="ab-ic"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icoM[x[4]] + '</svg></div><div><h2>' + t(x[1]) + '</h2><p class="lead">' + txt(c || t(x[3])) + '</p><div class="ab-ph" aria-hidden="true"><i></i><i></i><i></i></div><p class="muted sm">' + t('Место для фотографий и материалов из презентации компании.') + '</p>' + extra + '</div></div></section>';
+    }).join('');
+    app.innerHTML = '<div class="wrap">' + ZN.crumbs([[t('О компании')]]) + '<div class="pgh"><h1>' + t('О ZTE | nubia Казахстан') + '</h1><p class="lead">' + t('Тексты подготовлены по материалам бренда ZTE | nubia. Разделы о деятельности в Казахстане будут дополнены после согласования.') + '</p></div></div>' + nav + secs;
   };
 
   /* ---------- Новости ---------- */

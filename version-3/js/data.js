@@ -67,6 +67,9 @@ window.ZN_SEED = (function () {
       s: { net: '5G', scr: 6.75, disp: 'HD+', hz: 0, bat: 5000, chg: 0, cpu: '', cam: '50 Мп, двойная', fr: '', prot: 'IP54*', ramx: 'до 10 ГБ (6+4)*' },
       tiles: [['Экран', '6.75″ HD+'], ['Батарея', '5000 мАч'], ['Сеть', '5G'], ['Камера', '50 Мп']],
       th: ['#DDE1EA', '#A9D6E1', '#0E3A52', '#A6E6F5', '#0B5A7A'] },
+    { id: 'auleti', name: 'Kcell activ Auleti', brand: 'Kcell activ', series: 'Partner router', cat: 'routers', tag: '', isNew: 1, game: 0, bee: 0, pop: 2, soon: 1,
+      tl: ['Домашний Wi-Fi нового уровня', 'Үйге арналған жаңа деңгейдегі Wi-Fi'], desc: ['Партнёрский роутер Kcell activ: стабильное подключение, простой запуск, стильный дизайн. Характеристики и цена уточняются.', 'Kcell activ серіктестік роутері: тұрақты қосылу, қарапайым іске қосу, стильді дизайн. Сипаттамалары мен бағасы нақтылануда.'],
+      colors: [{ id: 'white', ru: 'Белый', kz: 'Ақ', hex: '#F2F3F6' }], mem: [], prio: { c: 0, m: 0 }, s: {}, tiles: [], th: ['#F5F0FA', '#E8DDF3', '#3A1A5C', '#fff', '#8A1F8F'], status: 'published', demo: true, kz: {}, video: '', beeUrl: '', seo: { title: 'Kcell activ Auleti — роутер', desc: 'Партнёрский роутер Kcell activ Auleti.' }, sku: 'KCA-AULETI' },
     { id: 'g5tspro', name: 'ZTE G5TS Pro', brand: 'ZTE', series: 'Connectivity', cat: 'routers', tag: '', isNew: 0, game: 0, bee: 0, pop: 1, soon: 1, noimg: 1,
       tl: ['5G-роутер', '5G роутер'], desc: ['5G-роутер для дома и офиса. Характеристики и цена уточняются.', 'Үй мен офиске арналған 5G роутер. Сипаттамалары мен бағасы нақтылануда.'],
       colors: [], mem: [], s: { net: '5G' }, tiles: [], th: ['#F4F6F9', '#E6EBF2', '#0A1B33', '#8FC2FF', '#0B5ED7'] }
@@ -88,10 +91,11 @@ window.ZN_SEED = (function () {
     { id: 'b5', img: 'assets/img/kv-neo3gt.webp', imgM: '', title: 'nubia Neo 3 GT 5G', desc: 'Born to Win. 5000 мАч, OLED 120 Гц.', link: 'product.html?id=neo3gt', btn: 'Подробнее', btn2: 'Купить на сайте', link2: 'product.html?id=neo3gt', bee: 0, order: 5, active: 1, from: '', to: '' }
   ];
   var PROMOS = [
-    { id: 'beeline', title: 'ZTE | nubia × Beeline', cat: 'partner', desc: 'Смартфоны с тарифом Beeline. Условия акции уточняются у партнёра.', terms: 'Условия не опубликованы: ожидается подтверждение от Beeline.', prods: ['neo5gt', 'neo5', 'a37e'], from: '', to: '', status: 'published', img: 'assets/img/kv-neo5gt.webp' },
-    { id: 'newyear', title: 'Новогодняя кампания (шаблон)', cat: 'seasonal', desc: 'Шаблон сезонной кампании. Подарки, цены и сроки будут добавлены после согласования.', terms: 'Условия уточняются.', prods: [], from: '', to: '', status: 'draft', img: '' },
+    { id: 'beeline', title: '0 ₸ за nubia A37e при подключении Starlink Семья x6', cat: 'partner', desc: 'Beeline Janymda × ZTE: nubia A37e при подключении Starlink Семья x6. Детали и сроки уточняются у партнёра.', terms: 'Условия не опубликованы: ожидается подтверждение от Beeline.', prods: ['a37e'], from: '', to: '', status: 'published', img: 'assets/img/kv-beeline-a37e.webp' },
+    { id: 'newyear', title: 'Сезонная кампания (шаблон)', cat: 'seasonal', desc: 'Шаблон сезонной кампании. Подарки, цены и сроки будут добавлены после согласования.', terms: 'Условия уточняются.', prods: [], from: '', to: '', status: 'published', img: '' },
+    { id: 'brand', title: 'Born to Win — кампания бренда (шаблон)', cat: 'launch', desc: 'Информационная кампания бренда nubia. Материалы готовятся.', terms: 'Условия уточняются.', prods: ['neo5gt', 'neo3gt'], from: '', to: '', status: 'published', img: '' },
     { id: 'launch', title: 'Запуск nubia Neo 5 (шаблон)', cat: 'launch', desc: 'Страница запуска новой серии. Содержание готовится.', terms: 'Условия уточняются.', prods: ['neo5gt', 'neo5'], from: '', to: '', status: 'published', img: 'assets/img/kv-neo5gt.webp' },
-    { id: 'kcell', title: 'ZTE × Kcell / activ (шаблон)', cat: 'partner', desc: 'Роутеры и домашний интернет. Информационная страница, оформление покупки не подключено.', terms: 'Условия уточняются.', prods: [], from: '', to: '', status: 'published', img: '' },
+    { id: 'kcell', title: 'Роутер Kcell activ Auleti', cat: 'partner', desc: 'Домашний Wi-Fi нового уровня: стабильное подключение, простой запуск, стильный дизайн. Информационная страница, оформление покупки не подключено.', terms: 'Условия и цена уточняются у партнёра.', prods: ['auleti'], from: '', to: '', status: 'published', img: 'assets/img/kv-kcell-auleti.webp' },
     { id: 'bundle', title: 'Комплекты устройств (шаблон)', cat: 'bundle', desc: 'Смартфон + аксессуар. Состав комплектов появится после согласования.', terms: 'Условия уточняются.', prods: [], from: '', to: '', status: 'draft', img: '' }
   ];
   var NEWS = [
@@ -103,7 +107,7 @@ window.ZN_SEED = (function () {
   });
   var PARTNERS = [
     { id: 'beeline', name: 'Beeline', color: '#FFD100', text: '#000000', on: 1, desc: 'Первый коммерческий партнёр: смартфоны ZTE | nubia с тарифами Beeline.', links: {} },
-    { id: 'kcell', name: 'Kcell / activ', color: '#00A651', text: '#FFFFFF', on: 1, desc: 'Информационное партнёрство: роутеры и домашний интернет. Кнопки покупки не подключены.', links: {} }
+    { id: 'kcell', name: 'Kcell / activ', color: '#5B1B7B', text: '#FFFFFF', on: 1, desc: 'Информационное партнёрство: роутеры и домашний интернет. Кнопки покупки не подключены.', links: {} }
   ];
   var FAQ = [
     { id: 'f1', g: 'phones', q: 'Как перенести данные на новый смартфон?', a: 'Используйте встроенную функцию переноса данных при первой настройке. Точные шаги зависят от модели — демонстрационный текст, ожидает проверки.' },

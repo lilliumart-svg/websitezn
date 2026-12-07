@@ -59,7 +59,7 @@
     var badges = (p.isNew ? '<span class="bdg">' + t('Новинка') + '</span>' : '') + (p.soon ? '<span class="bdg gry">' + t('Скоро в продаже') + '</span>' : '') + (ZN.variants(p).some(function (v) { return v.old > v.price; }) ? '<span class="bdg red">' + t('Акция') + '</span>' : '');
     var th = p.th || ['#fff', '#eee'];
     var mems = (p.mem || []).map(function (m) { return m[0] + '/' + m[1]; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(' · ');
-    var sp = [p.s.scr ? p.s.scr + '″' : '', p.s.hz ? p.s.hz + ' Гц' : '', p.s.bat ? p.s.bat + ' мАч' : ''].filter(Boolean).join(' · ');
+    var sp = [p.s.scr ? p.s.scr + '″' : '', p.s.hz ? p.s.hz + ' ' + t('Гц') : '', p.s.bat ? p.s.bat + ' ' + t('мАч') : ''].filter(Boolean).join(' · ');
     return '<article class="pcard" style="--hv:' + th[1] + '"><div class="pc-top">' + badges + '<div class="pc-ic"><button class="icb' + (fav ? ' on' : '') + '" data-act="wish" data-id="' + p.id + '" aria-pressed="' + fav + '" aria-label="' + t('В избранное') + '">' + ico('heart', 20) + '</button><button class="icb' + (cmp ? ' on' : '') + '" data-act="cmp" data-id="' + p.id + '" aria-pressed="' + cmp + '" aria-label="' + t('Сравнить') + '">' + ico('scale', 20) + '</button></div></div>' +
       '<a class="pc-img" href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + '">' + ZN.img(p) + '</a>' +
       '<h3><a href="product.html?id=' + p.id + '">' + esc(p.name) + '</a></h3><p class="tl">' + esc(ZN.L(p.tl)) + '</p>' + (sp ? '<p class="sp">' + esc(sp) + '</p>' : '') + (mems ? '<p class="mm">' + esc(mems) + ' ' + t('ГБ') + '</p>' : '') +
@@ -82,7 +82,7 @@
   };
   ZN.counts = function () {
     var m = { cart: ZN.cart.count(), wish: ZN.wish.all().length, cmp: ZN.cmp.all().length };
-    document.querySelectorAll('[data-cnt]').forEach(function (e) { var n = m[e.dataset.cnt]; e.textContent = n; e.hidden = !n; });
+    document.querySelectorAll('[data-cnt]').forEach(function (e) { var n = m[e.dataset.cnt]; e.textContent = n; e.hidden = !n; if (e.dataset.cnt === 'cmp' && e.parentNode.classList.contains('cmpi')) e.parentNode.hidden = !n; });
   };
   ZN.openMini = function () {
     var ls = ZN.cart.lines(), tt = ZN.cart.totals();
@@ -91,6 +91,7 @@
   };
   ZN.act.openMini = ZN.openMini;
   ZN.act.lang = function (el) { ZN.setLang(el.dataset.l); };
+  ZN.act.langMenu = function (el) { var m = document.getElementById('langM'); m.hidden = !m.hidden; el.setAttribute('aria-expanded', String(!m.hidden)); };
   ZN.act.search = function () { ZN.openSearch(); };
 
   /* ---------- шапка ---------- */
@@ -111,16 +112,24 @@
     var li = nav.map(function (n) { return '<li class="nv' + (n.mega ? ' has' : '') + '" data-k="' + n.k + '"><a href="' + n.href + '"' + (n.mega ? ' aria-haspopup="true"' : '') + '>' + t(n.ru) + '</a>' + (n.mega ? '<div class="mega" role="region"><div class="wrap mg">' + n.mega + '</div></div>' : '') + '</li>'; }).join('');
     var mob = nav.map(function (n) { return '<li><a href="' + n.href + '">' + t(n.ru) + '</a></li>'; }).join('');
     return '<a class="skip" href="#app">' + t('Перейти к содержимому') + '</a><header class="hd"><div class="wrap hd-in"><button class="icb only-m" data-act="menu" aria-label="' + t('Меню') + '">' + ico('menu') + '</button>' +
-      '<a class="logo" href="index.html" aria-label="ZTE | nubia"><img src="assets/img/logo.webp" alt="ZTE | nubia"></a><ul class="nav">' + li + '</ul>' +
+      '<a class="logo" href="index.html" aria-label="ZTE | nubia"><img src="assets/img/logo-c.webp" alt="ZTE | nubia" width="921" height="152"></a><ul class="nav">' + li + '</ul>' +
       '<div class="hd-r"><button class="icb" data-act="search" aria-label="' + t('Поиск') + '">' + ico('search') + '</button>' +
-      '<a class="icb nm" href="compare.html" aria-label="' + t('Сравнение') + '">' + ico('scale') + '<i data-cnt="cmp" hidden></i></a><a class="icb nm" href="wishlist.html" aria-label="' + t('Избранное') + '">' + ico('heart') + '<i data-cnt="wish" hidden></i></a>' +
+      '<a class="icb nm cmpi" hidden href="compare.html" aria-label="' + t('Сравнение') + '">' + ico('scale') + '<i data-cnt="cmp" hidden></i></a><a class="icb nm" href="wishlist.html" aria-label="' + t('Избранное') + '">' + ico('heart') + '<i data-cnt="wish" hidden></i></a>' +
       '<a class="icb nm" href="account.html" aria-label="' + t('Личный кабинет') + '">' + ico('user') + (cust ? '<i class="dot"></i>' : '') + '</a><button class="icb" data-act="openMini" aria-label="' + t('Корзина') + '">' + ico('bag') + '<i data-cnt="cart" hidden></i></button>' +
-      '<div class="lang" role="group" aria-label="' + t('Язык') + '"><button data-act="lang" data-l="ru" class="' + (lang === 'ru' ? 'on' : '') + '" aria-pressed="' + (lang === 'ru') + '">RU</button><button data-act="lang" data-l="kz" class="' + (lang === 'kz' ? 'on' : '') + '" aria-pressed="' + (lang === 'kz') + '">KZ</button></div></div></div>' +
+      '<div class="lang"><button class="lang-b" data-act="langMenu" aria-haspopup="true" aria-expanded="false" aria-label="' + t('Язык') + '"><span>' + ZN.LANGS.filter(function (x) { return x[0] === lang; })[0][1] + '</span>' + ico('chev', 14) + '</button><ul class="lang-m" id="langM" hidden>' + ZN.LANGS.map(function (x) { return '<li><button data-act="lang" data-l="' + x[0] + '" class="' + (lang === x[0] ? 'on' : '') + '" aria-pressed="' + (lang === x[0]) + '"><b>' + x[1] + '</b> ' + x[2] + '</button></li>'; }).join('') + '</ul></div></div></div>' +
       '<div class="mnav" id="mnav" hidden><ul>' + mob + '<li><a href="catalog.html?cat=phones">' + t('Все смартфоны') + '</a></li><li><a href="b2b.html">B2B</a></li><li><a href="news.html">' + t('Новости') + '</a></li></ul></div></header>';
   }
   ZN.act.menu = function () { var m = document.getElementById('mnav'); m.hidden = !m.hidden; };
 
   /* ---------- подвал ---------- */
+  /* Соцсети: Instagram, Facebook, TikTok предоставлены заказчиком. YouTube ссылки добавляются в админке (Контент → Социальные сети, формат «Название|https://…»). Поддельные ссылки не используются. */
+  var SOC_DEF = [['Instagram', 'https://www.instagram.com/ztenubiakazakhstan/'], ['Facebook', 'https://www.facebook.com/profile.php?id=61566995950777'], ['TikTok', 'https://www.tiktok.com/@ztenubiakazakhstan']];
+  var SOC_ICO = { Instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/>', Facebook: '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>', TikTok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2 4.2 5 4.5"/>', YouTube: '<rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>' };
+  function socials() {
+    var cfg = {}; String(ZN.content('social') || '').split('\n').forEach(function (l) { var a = l.split('|'); if (a[0] && /^https:\/\//.test((a[1] || '').trim())) cfg[a[0].trim()] = a[1].trim(); });
+    var out = SOC_DEF.map(function (x) { var u = cfg[x[0]] || x[1]; var ic = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SOC_ICO[x[0]] + '</svg>'; return u ? '<a class="soc" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" aria-label="' + x[0] + '">' + ic + '<span>' + x[0] + '</span></a>' : '<span class="soc off" title="' + esc(t('Ссылка будет добавлена после подтверждения')) + '">' + ic + '<span>' + x[0] + '</span></span>'; }).join('');
+    return '<div class="ft-soc"><b>' + t('Мы в соцсетях') + '</b>' + out + '</div>';
+  }
   function footer() {
     var col = function (h, arr) { return '<div><h4>' + t(h) + '</h4><ul>' + arr.map(function (a) { return '<li><a href="' + a[1] + '">' + t(a[0]) + '</a></li>'; }).join('') + '</ul></div>'; };
     return '<footer class="ft"><div class="wrap"><div class="ft-g">' +
@@ -128,7 +137,7 @@
       col('Покупателям', [['Где купить', 'where-to-buy.html'], ['Оплата и доставка', 'info.html?p=delivery'], ['Гарантия', 'info.html?p=warranty'], ['Возврат товара', 'info.html?p=returns'], ['Часто задаваемые вопросы', 'support.html#faq']]) +
       col('Компания', [['О ZTE', 'about.html#zte'], ['О nubia', 'about.html#nubia'], ['ZTE Kazakhstan', 'about.html#kz'], ['Новости', 'news.html'], ['Партнёрам', 'b2b.html'], ['B2B', 'b2b.html']]) +
       col('Поддержка', [['Сервисные центры', 'support.html#service'], ['Инструкции', 'support.html#manuals'], ['Обратная связь', 'support.html#feedback'], ['Контакты', 'support.html#contacts']]) +
-      '</div><div class="ft-soc"><span>Instagram</span><span>TikTok</span><span>Facebook</span><span>YouTube</span><em>' + t('Ссылки на официальные аккаунты будут добавлены после подтверждения.') + '</em></div>' +
+      '</div>' + socials() +
       '<div class="ft-b"><div><a href="info.html?p=privacy">' + t('Политика конфиденциальности') + '</a> · <a href="info.html?p=terms">' + t('Пользовательское соглашение') + '</a> · <a href="info.html?p=offer">' + t('Публичная оферта') + '</a> · <a href="info.html?p=legal">' + t('Юридическая информация') + '</a></div>' +
       '<div class="muted">© ' + new Date().getFullYear() + ' ZTE Kazakhstan. ' + t('Демонстрационная версия, не является публичной офертой.') + '</div></div></div></footer>';
   }
@@ -224,6 +233,7 @@
   /* ---------- запуск ---------- */
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-act]'); if (el && ZN.act[el.dataset.act]) { if (el.tagName === 'A' && el.getAttribute('href') && el.getAttribute('href') !== '#') return; ZN.act[el.dataset.act](el, e); }
+    var lm = document.getElementById('langM'); if (lm && !lm.hidden && !e.target.closest('.lang')) { lm.hidden = true; }
     var nv = document.querySelector('.nv.open'); if (nv && !e.target.closest('.nv')) nv.classList.remove('open');
   });
   document.addEventListener('submit', function (e) { var f = e.target.closest('[data-form]'); if (f) { e.preventDefault(); if (ZN.forms[f.dataset.form]) ZN.forms[f.dataset.form](f, e); } });
@@ -233,7 +243,7 @@
 
   function boot() {
     var page = document.body.dataset.page, adm = page === 'admin';
-    document.documentElement.lang = ZN.lang() === 'kz' ? 'kk' : 'ru';
+    document.documentElement.lang = { ru: 'ru', kz: 'kk', en: 'en', cn: 'zh-Hans' }[ZN.lang()];
     if (!adm) {
       document.getElementById('hdr').innerHTML = header(); document.getElementById('ftr').innerHTML = footer();
       var x = document.createElement('div'); x.innerHTML = chatWidget() + demoBar() + bottomNav(); while (x.firstChild) document.body.appendChild(x.firstChild);
